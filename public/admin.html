@@ -5,30 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Administration — TECNO SPIN & WIN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --blue:#00a9e8; --yellow:#ffd52e; --line:rgba(255,255,255,.12); }
+  :root { --blue:#00a9e8; --yellow:#ffd54a; --red:#d4202f; --green:#0f8a52; --line:rgba(255,255,255,.12); --muted:#9db5aa; }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; color:#f4f9ff; background:linear-gradient(160deg,#07131f,#040a12); font:15px/1.5 Inter,system-ui,Arial,sans-serif; }
-  main { width:min(1100px,100% - 32px); margin:0 auto; padding:32px 0 60px; }
-  h1 { margin:0 0 20px; font:900 44px/1 "Barlow Condensed",Impact,sans-serif; letter-spacing:1px; }
-  h1 em { color:var(--blue); font-style:normal; }
-  .panel { padding:22px; border:1px solid var(--line); border-radius:16px; background:#0c1b2a; }
-  input, select { min-height:44px; padding:10px 13px; color:#fff; background:#07121d; border:1px solid rgba(255,255,255,.2); border-radius:10px; font:inherit; }
+  [hidden] { display: none !important; }
+  body { margin:0; min-height:100vh; color:#f4f9ff; background:radial-gradient(ellipse 80% 40% at 50% -5%,#15523b 0%,transparent 60%),linear-gradient(160deg,#08171b,#050d0b); font:15px/1.5 Inter,system-ui,Arial,sans-serif; }
+  main { width:min(1100px,100% - 32px); margin:0 auto; padding:28px 0 60px; }
+  h1 { margin:0 0 18px; font:900 44px/1 "Barlow Condensed",Impact,sans-serif; letter-spacing:1px; }
+  h1 em { color:var(--yellow); font-style:normal; }
+  h2 { margin:0 0 4px; font:800 26px "Barlow Condensed",sans-serif; }
+  .panel { padding:22px; border:1px solid var(--line); border-radius:16px; background:rgba(12,32,24,.85); }
+  input, select { min-height:44px; padding:10px 13px; color:#fff; background:#07140f; border:1px solid rgba(255,255,255,.2); border-radius:10px; font:inherit; max-width:100%; }
   input:focus, select:focus { outline:2px solid var(--blue); }
+  input[type=checkbox] { min-height:0; width:20px; height:20px; accent-color:var(--green); }
   button, .btn { display:inline-block; min-height:44px; padding:10px 18px; border:0; border-radius:10px; color:#04121d; background:var(--blue); font:700 14px Inter,sans-serif; text-decoration:none; cursor:pointer; }
+  .btn-red { background:var(--red); color:#fff; }
+  .btn-ghost { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.3); }
+  .btn-sm { min-height:36px; padding:6px 12px; font-size:13px; }
   #login { display:grid; gap:12px; max-width:360px; }
   #error { color:#ff9b9b; min-height:20px; margin:0; }
+  .tabs { display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .tab { background:transparent; color:#fff; border:1px solid var(--line); }
+  .tab.on { background:var(--yellow); color:#3a0a0f; border-color:var(--yellow); }
   .stats { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
-  .stat { flex:1 1 150px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.03); }
+  .stat { flex:1 1 150px; padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.04); }
   .stat b { display:block; color:var(--yellow); font:800 32px/1.1 "Barlow Condensed",sans-serif; }
-  .stat span { color:#9bb1c2; font-size:13px; }
+  .stat span { color:var(--muted); font-size:13px; }
   .tools { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
   .tools input { flex:1 1 240px; }
   .scroll { overflow:auto; border:1px solid var(--line); border-radius:12px; }
   table { width:100%; border-collapse:collapse; font-size:14px; min-width:720px; }
-  th, td { padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); }
-  th { color:#9bb1c2; font-size:12px; text-transform:uppercase; letter-spacing:1px; background:rgba(255,255,255,.04); position:sticky; top:0; }
+  th, td { padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:middle; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:1px; background:rgba(255,255,255,.05); position:sticky; top:0; }
   code { color:var(--yellow); }
+  .muted { color:var(--muted); font-size:14px; margin:0 0 16px; }
+  .form { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; padding:16px; margin-bottom:18px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.04); }
+  .form label { display:grid; gap:6px; font-size:13px; font-weight:700; color:#d4e2ec; }
+  .form .wide { grid-column:1/-1; }
+  .form .check { display:flex; align-items:center; gap:10px; }
+  .form .actions { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:12px; font-weight:800; }
+  .on-b { background:rgba(15,138,82,.25); color:#6ee7a8; }
+  .off-b { background:rgba(255,255,255,.1); color:#b8c7c0; }
+  .row-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  #msg, #sMsg { min-height:20px; margin:10px 0 0; color:#6ee7a8; font-weight:600; }
+  #sMsg.err { color:#ff9b9b; }
+  tr.off td { opacity:.55; }
 </style>
 </head>
 <body>
@@ -41,21 +66,55 @@
       <button type="submit">SE CONNECTER</button>
       <p id="error"></p>
     </form>
+
     <div id="dashboard" hidden>
-      <div class="stats" id="stats"></div>
-      <div class="tools">
-        <input id="search" type="search" placeholder="Rechercher un nom, un numéro ou un code…">
-        <a class="btn" href="/api/admin/export.csv">EXPORTER CSV / EXCEL</a>
+      <div class="tabs">
+        <button class="tab on" data-tab="tabP" type="button">👥 Participants</button>
+        <button class="tab" data-tab="tabS" type="button">📍 Boutiques</button>
       </div>
-      <div class="scroll"><table id="rows"></table></div>
-      <p id="msg"></p>
+
+      <!-- PARTICIPANTS -->
+      <div id="tabP">
+        <div class="stats" id="stats"></div>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Rechercher un nom, un numéro ou un code…">
+          <a class="btn" href="/api/admin/export.csv">EXPORTER CSV / EXCEL</a>
+        </div>
+        <div class="scroll"><table id="rows"></table></div>
+        <p id="msg"></p>
+      </div>
+
+      <!-- BOUTIQUES -->
+      <div id="tabS" hidden>
+        <h2>Boutiques où récupérer les lots</h2>
+        <p class="muted">Les gagnants voient uniquement les boutiques <b>visibles</b>, avec un bouton WhatsApp et un bouton Appeler. Mettez le numéro avec l'indicatif (ex. +241 07 00 00 00).</p>
+
+        <form class="form" id="shopForm" novalidate>
+          <input type="hidden" id="sId">
+          <label>Nom de la boutique *<input id="sName" type="text" maxlength="80" placeholder="Ex. : TECNO Store Libreville"></label>
+          <label>Numéro (WhatsApp / appel) *<input id="sPhone" type="tel" placeholder="+241 07 00 00 00"></label>
+          <label>Ville / quartier<input id="sCity" type="text" maxlength="60" placeholder="Ex. : Libreville, Akanda"></label>
+          <label>Adresse (facultatif)<input id="sAddr" type="text" maxlength="160" placeholder="Ex. : Face à la pharmacie…"></label>
+          <label>Ordre d'affichage<input id="sOrder" type="number" value="0" step="1"></label>
+          <label class="check"><input id="sActive" type="checkbox" checked> Visible par les gagnants</label>
+          <div class="wide actions">
+            <button type="submit" id="sSave">➕ Ajouter la boutique</button>
+            <button type="button" class="btn-ghost" id="sCancel" hidden>Annuler la modification</button>
+          </div>
+          <p class="wide" id="sMsg"></p>
+        </form>
+
+        <div class="stats" id="shopStats"></div>
+        <div class="scroll"><table id="shopRows"></table></div>
+      </div>
     </div>
   </section>
 </main>
+
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-let allRows = [];
+let allRows = [], shops = [];
 
 async function req(url, opts = {}) {
   const r = await fetch(url, { credentials: "same-origin", ...opts, headers: { "Content-Type": "application/json" } });
@@ -64,12 +123,20 @@ async function req(url, opts = {}) {
   return d;
 }
 
+/* ---------- Connexion ---------- */
 $("login").addEventListener("submit", async e => {
   e.preventDefault();
   try { await req("/admin/login", { method: "POST", body: JSON.stringify({ password: $("password").value }) }); load(); }
   catch (err) { $("error").textContent = err.message; }
 });
 
+/* ---------- Onglets ---------- */
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === b));
+  ["tabP", "tabS"].forEach(id => { $(id).hidden = id !== b.dataset.tab; });
+}));
+
+/* ---------- Participants ---------- */
 function draw() {
   const q = $("search").value.trim().toLowerCase();
   const rows = allRows.filter(x => !q || [x.name, x.whatsapp, x.code, x.prize].some(v => String(v ?? "").toLowerCase().includes(q)));
@@ -91,6 +158,7 @@ async function load() {
       `<div class="stat"><b>${d.winners}</b><span>Gagnants</span></div>` +
       `<div class="stat"><b>${d.prizes}</b><span>Lots attribués</span></div>`;
     draw();
+    loadShops();
   } catch (err) { $("error").textContent = err.message; }
 }
 
@@ -103,6 +171,76 @@ $("rows").addEventListener("change", async e => {
     const row = allRows.find(x => x.code === sel.dataset.code); if (row) row.status = sel.value;
     $("msg").textContent = "Statut mis à jour ✔";
   } catch (err) { $("msg").textContent = err.message; }
+});
+
+/* ---------- Boutiques ---------- */
+function shopMsg(text, isErr) { $("sMsg").textContent = text; $("sMsg").classList.toggle("err", !!isErr); }
+
+function drawShops() {
+  const active = shops.filter(s => s.active).length;
+  $("shopStats").innerHTML =
+    `<div class="stat"><b>${shops.length}</b><span>Boutiques enregistrées</span></div>` +
+    `<div class="stat"><b>${active}</b><span>Visibles par les gagnants</span></div>`;
+  $("shopRows").innerHTML = "<tr><th>Ordre</th><th>Boutique</th><th>Ville / adresse</th><th>Numéro</th><th>Visibilité</th><th>Actions</th></tr>" +
+    (shops.length ? shops.map(s => `<tr class="${s.active ? "" : "off"}">
+      <td>${s.sort_order}</td>
+      <td><b>${esc(s.name)}</b></td>
+      <td>${esc([s.city, s.address].filter(Boolean).join(" · ") || "—")}</td>
+      <td><code>${esc(s.phone)}</code></td>
+      <td><span class="badge ${s.active ? "on-b" : "off-b"}">${s.active ? "Visible" : "Masquée"}</span></td>
+      <td><div class="row-actions">
+        <button class="btn-sm btn-ghost" data-act="edit" data-id="${s.id}" type="button">Modifier</button>
+        <button class="btn-sm btn-ghost" data-act="toggle" data-id="${s.id}" type="button">${s.active ? "Masquer" : "Afficher"}</button>
+        <button class="btn-sm btn-red" data-act="del" data-id="${s.id}" type="button">Supprimer</button>
+      </div></td></tr>`).join("")
+    : `<tr><td colspan="6" style="text-align:center;color:#9db5aa;padding:22px">Aucune boutique pour le moment. Ajoutez la première avec le formulaire ci-dessus.</td></tr>`);
+}
+
+async function loadShops() {
+  try { shops = (await req("/api/admin/shops")).shops; drawShops(); }
+  catch (err) { shopMsg(err.message, true); }
+}
+
+function resetForm() {
+  $("shopForm").reset(); $("sId").value = ""; $("sOrder").value = 0; $("sActive").checked = true;
+  $("sSave").textContent = "➕ Ajouter la boutique"; $("sCancel").hidden = true;
+}
+$("sCancel").addEventListener("click", () => { resetForm(); shopMsg(""); });
+
+const body = () => JSON.stringify({
+  name: $("sName").value, phone: $("sPhone").value, city: $("sCity").value, address: $("sAddr").value,
+  sort_order: $("sOrder").value, active: $("sActive").checked
+});
+
+$("shopForm").addEventListener("submit", async e => {
+  e.preventDefault(); shopMsg("");
+  const id = $("sId").value;
+  try {
+    await req(id ? "/api/admin/shops/" + id : "/api/admin/shops", { method: "POST", body: body() });
+    shopMsg(id ? "Boutique modifiée ✔" : "Boutique ajoutée ✔");
+    resetForm(); await loadShops();
+  } catch (err) { shopMsg(err.message, true); }
+});
+
+$("shopRows").addEventListener("click", async e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const s = shops.find(x => String(x.id) === b.dataset.id); if (!s) return;
+  try {
+    if (b.dataset.act === "edit") {
+      $("sId").value = s.id; $("sName").value = s.name; $("sPhone").value = s.phone; $("sCity").value = s.city || "";
+      $("sAddr").value = s.address || ""; $("sOrder").value = s.sort_order; $("sActive").checked = !!s.active;
+      $("sSave").textContent = "💾 Enregistrer les modifications"; $("sCancel").hidden = false;
+      shopMsg("Modification de « " + s.name + " »"); $("shopForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    } else if (b.dataset.act === "toggle") {
+      await req("/api/admin/shops/" + s.id, { method: "POST", body: JSON.stringify({ ...s, active: !s.active }) });
+      await loadShops(); shopMsg(s.active ? "Boutique masquée ✔" : "Boutique visible ✔");
+    } else if (b.dataset.act === "del") {
+      if (!confirm("Supprimer définitivement « " + s.name + " » ?\nAstuce : « Masquer » la retire sans la supprimer.")) return;
+      await req("/api/admin/shops/" + s.id, { method: "DELETE" });
+      if ($("sId").value === String(s.id)) resetForm();
+      await loadShops(); shopMsg("Boutique supprimée ✔");
+    }
+  } catch (err) { shopMsg(err.message, true); }
 });
 
 load(); // si la session admin est déjà ouverte
