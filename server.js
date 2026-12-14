@@ -55,6 +55,16 @@ async function initDb() {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
       FOREIGN KEY(participant_id) REFERENCES participants(id)
     );
+    CREATE TABLE IF NOT EXISTS shops (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL,
+      city TEXT,
+      address TEXT,
+      phone TEXT NOT NULL,
+      active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 }
 
@@ -237,6 +247,62 @@ app.get("/api/admin/export.csv", requireAdmin, wrap(async (req, res) => {
   res.setHeader("Content-Type", "text/csv; charset=utf-8");
   res.setHeader("Content-Disposition", 'attachment; filename="tecno-spin-win.csv"');
   res.send("﻿" + csv);
+}));
+
+/* ---------------- Boutiques ---------------- */
+// Liste des boutiques visibles : réservée aux participants qui ont gagné un lot.
+app.get("/api/shops", requireAuth, wrap(async (req, res) => {
+  const p = await one("SELECT won FROM participants WHERE id=?", [req.session.participantId]);
+  if (!p) return res.status(401).json({ error: "Session expirée. Veuillez vous réinscrire." });
+  if (!p.won) return res.status(403).json({ error: "Les boutiques sont réservées aux gagnants." });
+  res.json({ shops: await all("SELECT id,name,city,address,phone FROM shops WHERE active=1 ORDER BY sort_order, id") });
+}));
+
+// Nettoie et valide les données d'une boutique envoyées par l'administrateur
+function cleanShop(body) {
+  const name = String(body.name || "").trim().replace(/\s+/g, " ");
+  const city = String(body.city || "").trim().replace(/\s+/g, " ").slice(0, 60);
+  const address = String(body.address || "").trim().replace(/\s+/g, " ").slice(0, 160);
+  const phone = normalizePhone(body.phone);
+  const order = Number.parseInt(body.sort_order, 10);
+  const active = (body.active === false || body.active === 0 || body.active === "0") ? 0 : 1;
+  if (name.length < 2 || name.length > 80) return { error: "Nom de boutique invalide (2 à 80 caractères)." };
+  if (!/^\+[0-9]{8,15}$/.test(phone)) return { error: "Numéro de boutique invalide. Exemple : +241 07 00 00 00." };
+  return { value: { name, city, address, phone, active, sort_order: Number.isFinite(order) ? Math.max(-9999, Math.min(9999, order)) : 0 } };
+}
+const shopId = req => { const n = Number.parseInt(req.params.id, 10); return Number.isInteger(n) && n > 0 ? n : null; };
+
+app.get("/api/admin/shops", requireAdmin, wrap(async (req, res) => {
+  res.json({ shops: await all("SELECT id,name,city,address,phone,active,sort_order FROM shops ORDER BY sort_order, id") });
+}));
+
+app.post("/api/admin/shops", requireAdmin, wrap(async (req, res) => {
+  const c = cleanShop(req.body);
+  if (c.error) return res.status(400).json({ error: c.error });
+  if ((await one("SELECT COUNT(*) AS n FROM shops")).n >= 200) return res.status(400).json({ error: "Limite de 200 boutiques atteinte." });
+  const v = c.value;
+  const r = await run("INSERT INTO shops (name,city,address,phone,active,sort_order) VALUES (?,?,?,?,?,?)",
+    [v.name, v.city, v.address, v.phone, v.active, v.sort_order]);
+  res.json({ ok: true, id: Number(r.lastInsertRowid) });
+}));
+
+app.post("/api/admin/shops/:id", requireAdmin, wrap(async (req, res) => {
+  const id = shopId(req);
+  if (!id) return res.status(400).json({ error: "Boutique invalide." });
+  const c = cleanShop(req.body);
+  if (c.error) return res.status(400).json({ error: c.error });
+  const v = c.value;
+  const r = await run("UPDATE shops SET name=?, city=?, address=?, phone=?, active=?, sort_order=? WHERE id=?",
+    [v.name, v.city, v.address, v.phone, v.active, v.sort_order, id]);
+  if (!r.rowsAffected) return res.status(404).json({ error: "Boutique introuvable." });
+  res.json({ ok: true });
+}));
+
+app.delete("/api/admin/shops/:id", requireAdmin, wrap(async (req, res) => {
+  const id = shopId(req);
+  if (!id) return res.status(400).json({ error: "Boutique invalide." });
+  const r = await run("DELETE FROM shops WHERE id=?", [id]);
+  res.json({ ok: r.rowsAffected > 0 });
 }));
 
 // Gestionnaire d'erreurs : le joueur voit un message clair au lieu d'un écran vide
