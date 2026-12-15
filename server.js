@@ -100,15 +100,14 @@ app.get("/api/config", (req, res) => res.json({ whatsappGroup: WA_GROUP }));
 app.get("/health", (req, res) => res.type("text").send("ok"));
 
 // Probabilités par tour : le total fait 100, donc chaque poids se lit directement comme un pourcentage.
-// Faciles : 5 % et 10 %.  Difficiles : 15 %, 20 %, 25 % et les écouteurs.
+// Les plus fréquents : 10 % et 15 %.  Plus rares : 5 %, 20 % et 25 %.
 // L'ORDRE DE CETTE LISTE doit rester identique à celui des cases de la roue dans index.html.
 const PRIZES = [
-  { name: "Réduction 5 %", weight: 22 },
-  { name: "Réduction 10 %", weight: 14 },
-  { name: "Réduction 15 %", weight: 3 },
-  { name: "Réduction 20 %", weight: 1.5 },
-  { name: "Réduction 25 %", weight: 1 },
-  { name: "Écouteurs Bluetooth TECNO", weight: 0.5 },
+  { name: "Réduction 5 %", weight: 5 },
+  { name: "Réduction 10 %", weight: 15 },
+  { name: "Réduction 15 %", weight: 15 },
+  { name: "Réduction 20 %", weight: 4 },
+  { name: "Réduction 25 %", weight: 3 },
   { name: "Tentez à nouveau", weight: 58 }
 ];
 const MAX_ATTEMPTS = 3;
