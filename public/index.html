@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07130f">
 <title>TECNO NOËL — SPIN & WIN</title>
-<meta name="description" content="Lance la roue TECNO NOËL et tente de gagner jusqu'à 25 % de réduction ou des écouteurs Bluetooth TECNO !">
+<meta name="description" content="Lance la roue TECNO NOËL et tente de gagner jusqu'à 25 % de réduction avec un bon TECNO !">
 <meta property="og:type" content="website">
 <meta property="og:title" content="TECNO NOËL — SPIN & WIN">
 <meta property="og:description" content="Lance la roue et tente de gagner un cadeau TECNO !">
@@ -33,9 +33,9 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);background:ra
 .ghost-btn:hover{border-color:var(--blue);background:rgba(0,169,232,.12)}
 
 /* Bandeau défilant */
-.lights{display:flex;justify-content:space-around;height:30px;overflow:hidden;pointer-events:none;position:relative;background:linear-gradient(#0a2a1d,#0a2a1d) top/100% 2px no-repeat}
-.lights i{position:relative;display:block;width:11px;height:16px;margin-top:4px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:currentColor;box-shadow:0 0 10px currentColor;animation:twinkle 1.6s ease-in-out infinite alternate}
-.lights i::before{content:"";position:absolute;left:3px;top:-6px;width:5px;height:7px;background:#0d3a28;border-radius:2px}
+.lights{height:44px;overflow:hidden;pointer-events:none;position:relative}
+.lights svg{display:block}
+.lights .b{animation:twinkle 1.8s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px currentColor)}
 @keyframes twinkle{0%{opacity:.45;filter:brightness(.8)}100%{opacity:1;filter:brightness(1.35)}}
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none}
 .ticker{overflow:hidden;white-space:nowrap;background:linear-gradient(90deg,#a8132a,#d4202f,#a8132a);color:#fff;font:800 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}
@@ -46,7 +46,11 @@ body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);background:ra
 main{width:min(1160px,100% - 32px);margin:0 auto}
 
 /* Hero */
-.hero{text-align:center;padding:40px 0 26px}
+.hero{position:relative;text-align:center;padding:40px 0 26px}
+.hang{position:absolute;top:-6px;width:2px;height:var(--len,40px);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;pointer-events:none}
+.hang i{position:absolute;left:50%;top:100%;width:var(--d,30px);height:var(--d,30px);margin-left:calc(var(--d,30px) / -2);border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.85),transparent 24%),radial-gradient(circle at 50% 45%,var(--c1),var(--c2));box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.hang i::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:8px;margin-left:-5px;border-radius:2px;background:#ffd54a}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 .tag{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:999px;color:var(--yellow);background:rgba(255,213,46,.08);border:1px solid rgba(255,213,46,.35);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 12px var(--yellow);animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.3}}
@@ -61,6 +65,7 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#ff6b78,#d4202f);-webk
 /* Cartes */
 .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:22px;align-items:start}
 .card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(150deg,rgba(20,42,62,.92),rgba(9,20,31,.95));box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.card::after,.modal-box::after{content:"";position:absolute;left:0;right:0;top:0;height:13px;pointer-events:none;background:radial-gradient(circle at 11px 0,#f6fcff 10px,transparent 11px) 0 0/22px 13px repeat-x;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--red),var(--yellow),var(--green),var(--yellow),var(--red))}
 .game-card{padding:28px clamp(16px,4vw,38px) 30px}
 .prize-card{padding:28px 24px}
@@ -111,11 +116,13 @@ input.invalid{border-color:#ff6b6b;box-shadow:0 0 0 4px rgba(255,107,107,.15)}
 .welcome div:last-child{display:grid;line-height:1.25}
 .welcome small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
 .welcome strong{font-size:16px}
-.wheel-stage{position:relative;width:min(430px,88vw);aspect-ratio:1;margin:26px auto 12px}
+.wheel-stage{position:relative;width:min(450px,88vw);aspect-ratio:1;margin:26px auto 12px}
 .wheel-halo{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,var(--red),var(--yellow),var(--green),var(--red));filter:blur(38px);opacity:.35;animation:halo 6s linear infinite}
 @keyframes halo{to{transform:rotate(360deg)}}
-#wheel{position:relative;display:block;width:100%;height:100%;border-radius:50%;will-change:transform;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
-.pointer{position:absolute;z-index:6;top:-16px;left:50%;transform:translateX(-50%);transform-origin:50% 20%;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:42px solid var(--yellow);filter:drop-shadow(0 4px 6px rgba(0,0,0,.7))}
+#wreath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wheel{position:absolute;inset:7%;display:block;width:86%;height:86%;border-radius:50%;will-change:transform;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.hat{position:absolute;width:98%;left:-12%;top:-52%;transform:rotate(-14deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));pointer-events:none;overflow:visible}
+.pointer{position:absolute;z-index:6;top:calc(7% - 30px);left:50%;transform:translateX(-50%);transform-origin:50% 20%;width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:42px solid var(--yellow);filter:drop-shadow(0 4px 6px rgba(0,0,0,.7))}
 .pointer.tick{animation:tick .1s}
 @keyframes tick{50%{transform:translateX(-50%) rotate(-16deg)}}
 .hub{position:absolute;z-index:5;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8404f,#7d0f1c 75%);border:4px solid #fff3b0;box-shadow:0 0 0 4px var(--green),0 6px 20px rgba(0,0,0,.6);font:900 clamp(13px,3.6vw,18px) "Barlow Condensed",sans-serif;letter-spacing:1px}
@@ -153,13 +160,15 @@ input.invalid{border-color:#ff6b6b;box-shadow:0 0 0 4px rgba(255,107,107,.15)}
 .steps>div{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
 .steps b{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:50%;color:#06101a;background:var(--blue-2);font:900 21px "Barlow Condensed",sans-serif}
 .steps p{margin:0;display:grid;line-height:1.35}.steps strong{font-size:15px}.steps span{color:var(--muted);font-size:13px}
-footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:24px 16px;border-top:1px solid var(--line);color:#7d93a4;font-size:13px;text-align:center}
+footer{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;padding:24px 16px;border-top:1px solid var(--line);color:#7d93a4;font-size:13px;text-align:center}
+footer::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;pointer-events:none;background:radial-gradient(circle at 14px 14px,#eef8ff 13px,transparent 14px) 0 0/28px 14px repeat-x;opacity:.92}
+.xmas{color:#ff8a95;font-weight:800}
 .footer-brand{color:#b7cddc;font-weight:900;letter-spacing:2px;font-size:16px}footer p{margin:0}
 
 /* Modale */
 .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(2,8,14,.8);backdrop-filter:blur(6px);animation:fade .25s}
 @keyframes fade{from{opacity:0}}
-.modal-box{width:min(440px,100%);max-height:94vh;overflow:auto;padding:28px 24px 24px;text-align:center;border:1px solid rgba(255,213,46,.35);border-radius:26px;background:linear-gradient(160deg,#1a4a38,#0a1a14);box-shadow:0 30px 90px rgba(0,0,0,.65);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.modal-box{position:relative;width:min(440px,100%);max-height:94vh;overflow:auto;padding:28px 24px 24px;text-align:center;border:1px solid rgba(255,213,46,.35);border-radius:26px;background:linear-gradient(160deg,#1a4a38,#0a1a14);box-shadow:0 30px 90px rgba(0,0,0,.65);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .modal-emoji{font-size:60px;line-height:1}
 .modal-box h3{margin:10px 0 4px;font:900 40px "Barlow Condensed",sans-serif;color:var(--yellow)}
@@ -177,7 +186,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
 .confetti{position:fixed;z-index:200;top:-20px;pointer-events:none;border-radius:2px}
 
 @media(max-width:900px){.layout{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:10px;margin-bottom:32px}}
-@media(max-width:520px){.topbar{height:58px}.brand-name{font-size:19px}.brand-event{font-size:11px}.ghost-btn{padding:8px 11px}.hero{padding:28px 0 18px}.hero-sub{font-size:15px}.stats li{min-width:92px;padding:8px 12px}.game-card{padding:22px 14px 26px}.prize-card{padding:22px 14px}footer{flex-direction:column;gap:6px}}
+@media(max-width:520px){.hang.x1,.hang.x2{display:none}.topbar{height:58px}.brand-name{font-size:19px}.brand-event{font-size:11px}.ghost-btn{padding:8px 11px}.hero{padding:28px 0 18px}.hero-sub{font-size:15px}.stats li{min-width:92px;padding:8px 12px}.game-card{padding:22px 14px 26px}.prize-card{padding:22px 14px}footer{flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -196,18 +205,24 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
 <div class="lights" id="lights" aria-hidden="true"></div>
 
 <div class="ticker" aria-hidden="true"><div>
-  <span>Noël TECNO</span><span>Jusqu'à 25 % de remise</span><span>Écouteurs Bluetooth à gagner</span><span>3 essais gratuits</span>
-  <span>Noël TECNO</span><span>Jusqu'à 25 % de remise</span><span>Écouteurs Bluetooth à gagner</span><span>3 essais gratuits</span>
+  <span>Noël TECNO</span><span>Jusqu'à 25 % de remise</span><span>Bons de réduction à gagner</span><span>3 essais gratuits</span>
+  <span>Noël TECNO</span><span>Jusqu'à 25 % de remise</span><span>Bons de réduction à gagner</span><span>3 essais gratuits</span>
 </div></div>
 
 <main>
   <section class="hero">
-    <div class="tag"><span class="dot"></span> 🎄 Offre spéciale Noël</div>
+    <div class="hang x0" style="left:2%;--len:34px;--c1:#ff4d5e;--c2:#a8132a" aria-hidden="true"><i></i></div>
+    <div class="hang x1" style="left:8%;--len:72px;--d:34px;--c1:#ffe27a;--c2:#d9a521;animation-delay:-1.2s" aria-hidden="true"><i></i></div>
+    <div class="hang x2" style="left:14%;--len:46px;--c1:#6fe0ff;--c2:#0a8cc2;animation-delay:-2.1s" aria-hidden="true"><i></i></div>
+    <div class="hang x0" style="right:2%;--len:40px;--c1:#3ddc84;--c2:#0b6b3d;animation-delay:-.6s" aria-hidden="true"><i></i></div>
+    <div class="hang x1" style="right:8%;--len:66px;--d:34px;--c1:#ff4d5e;--c2:#a8132a;animation-delay:-1.8s" aria-hidden="true"><i></i></div>
+    <div class="hang x2" style="right:14%;--len:44px;--c1:#ffe27a;--c2:#d9a521;animation-delay:-2.6s" aria-hidden="true"><i></i></div>
+    <div class="tag"><span class="dot"></span> 🎄 Joyeux Noël · Offre spéciale</div>
     <h1>SPIN <em>&</em> WIN</h1>
-    <p class="hero-sub">Lance la roue et fais-toi plaisir pour Noël : remises TECNO ou écouteurs Bluetooth à gagner.</p>
+    <p class="hero-sub">Lance la roue et fais-toi plaisir pour Noël : bons de réduction TECNO jusqu'à -25 % à gagner.</p>
     <ul class="stats">
       <li><strong>3</strong><span>essais</span></li>
-      <li><strong>7</strong><span>surprises</span></li>
+      <li><strong>6</strong><span>surprises</span></li>
       <li><strong>25%</strong><span>de remise max</span></li>
     </ul>
   </section>
@@ -250,8 +265,11 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
         <div class="wheel-stage">
           <div class="pointer" id="pointer" aria-hidden="true"></div>
           <div class="wheel-halo" aria-hidden="true"></div>
+          <canvas id="wreath" width="760" height="760" aria-hidden="true"></canvas>
           <canvas id="wheel" width="760" height="760" aria-label="Roue des cadeaux"></canvas>
-          <div class="hub" aria-hidden="true"><span>TECNO</span></div>
+          <div class="hub" aria-hidden="true"><span>TECNO</span>
+            <svg class="hat" viewBox="0 0 110 90"><path d="M14 62 C14 26 44 8 76 14 C94 18 100 34 96 56 Z" fill="#d4202f"/><path d="M14 62 C16 40 34 24 56 20 C42 34 40 50 44 62 Z" fill="#a8132a" opacity=".55"/><rect x="6" y="54" width="96" height="20" rx="10" fill="#fdfdfd"/><circle cx="96" cy="26" r="10" fill="#fdfdfd"/></svg>
+          </div>
         </div>
 
         <div class="tries">
@@ -296,8 +314,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
         <li><b class="chip c-green">10%</b><div><strong>Remise de 10 %</strong><small>Sur ton prochain achat</small></div></li>
         <li><b class="chip c-yellow">15%</b><div><strong>Remise de 15 %</strong><small>Sur ton prochain achat</small></div></li>
         <li><b class="chip c-blue">20%</b><div><strong>Remise de 20 %</strong><small>Sur ton prochain achat</small></div></li>
-        <li><b class="chip c-red2">25%</b><div><strong>Remise de 25 %</strong><small>Le gros lot remise</small></div></li>
-        <li class="star"><b class="chip c-white">🎧</b><div><strong>Écouteurs Bluetooth TECNO</strong><small>Le cadeau star</small></div></li>
+        <li class="star"><b class="chip c-red2">25%</b><div><strong>Remise de 25 %</strong><small>Le gros lot</small></div></li>
         <li><b class="chip c-ghost">↻</b><div><strong>Tentez à nouveau</strong><small>Il te reste une chance</small></div></li>
       </ul>
     </aside>
@@ -312,7 +329,8 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
 
 <footer>
   <span class="footer-brand">TECNO</span>
-  <p>TECNO NOËL · Jeu promotionnel. Consulte le règlement officiel avant de participer.<span class="version">Version 6</span></p>
+  <span class="xmas">🎄 Joyeux Noël 🎁</span>
+  <p>TECNO NOËL · Jeu promotionnel. Consulte le règlement officiel avant de participer.<span class="version">Version 7</span></p>
 </footer>
 
 <div class="modal" id="modal" hidden>
@@ -343,7 +361,7 @@ footer{display:flex;align-items:center;justify-content:center;gap:14px;padding:2
 
 <script>
 "use strict";
-const APP_VERSION = "v6";
+const APP_VERSION = "v7";
 window.addEventListener("error", e => {
   const box = document.getElementById("error");
   if (box) box.textContent = "Erreur technique (" + APP_VERSION + ") : " + (e.message || "inconnue") + " — recharge la page (Ctrl+F5).";
@@ -357,13 +375,12 @@ const SPIN_MS = 5400;
 
 // L'ordre doit correspondre à PRIZES dans server.js
 const SECTORS = [
-  { main: "5%",  sub: "REMISE",    bg: "#c8102e", fg: "#ffffff" },
-  { main: "10%", sub: "REMISE",    bg: "#0e7c4a", fg: "#ffffff" },
-  { main: "15%", sub: "REMISE",    bg: "#ffd54a", fg: "#4a0912" },
-  { main: "20%", sub: "REMISE",    bg: "#0a8cc2", fg: "#ffffff" },
-  { main: "25%", sub: "REMISE",    bg: "#8f0d22", fg: "#ffe9a8" },
-  { main: "🎧",  sub: "ÉCOUTEURS", bg: "#f1f7ff", fg: "#c8102e" },
-  { main: "↻",   sub: "REJOUER",   bg: "#0a4d32", fg: "#ffd54a" }
+  { main: "5%",  sub: "REMISE",  bg: "#c8102e", fg: "#ffffff" },
+  { main: "10%", sub: "REMISE",  bg: "#0e7c4a", fg: "#ffffff" },
+  { main: "15%", sub: "REMISE",  bg: "#ffd54a", fg: "#4a0912" },
+  { main: "20%", sub: "REMISE",  bg: "#0a8cc2", fg: "#ffffff" },
+  { main: "25%", sub: "REMISE",  bg: "#8f0d22", fg: "#ffe9a8" },
+  { main: "↻",   sub: "REJOUER", bg: "#f1f7ff", fg: "#c8102e" }
 ];
 const STEP = 360 / SECTORS.length;
 
@@ -416,10 +433,9 @@ $("soundBtn").addEventListener("click", () => {
 function prizeIndex(data) {
   if (Number.isInteger(data.index) && data.index >= 0 && data.index < SECTORS.length) return data.index;
   const v = String(data.prize || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  if (v.includes("couteur") || v.includes("bluetooth")) return 5;
   const m = v.match(/(\d+)\s*%/);
   if (m) { const i = [5, 10, 15, 20, 25].indexOf(Number(m[1])); if (i >= 0) return i; }
-  return 6;
+  return 5;
 }
 
 function drawWheel() {
@@ -453,10 +469,10 @@ function drawWheel() {
     const mid = (-90 + i * STEP + STEP / 2) * rad;
     ctx.save(); ctx.translate(c, c); ctx.rotate(mid);
     ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillStyle = s.fg;
-    ctx.font = (/\d/.test(s.main) ? "900 76px" : "700 66px") + ' "Barlow Condensed", Impact, sans-serif';
-    ctx.fillText(s.main, R - 34, -12);
-    ctx.font = "800 22px Inter, Arial, sans-serif"; ctx.globalAlpha = 0.85;
-    ctx.fillText(s.sub, R - 34, 34);
+    ctx.font = (/\d/.test(s.main) ? "900 90px" : "700 80px") + ' "Barlow Condensed", Impact, sans-serif';
+    ctx.fillText(s.main, R - 38, -14);
+    ctx.font = "800 24px Inter, Arial, sans-serif"; ctx.globalAlpha = 0.9;
+    ctx.fillText(s.sub, R - 38, 40);
     ctx.restore();
   });
 
@@ -634,7 +650,7 @@ function openModal(data) {
   $("mCodeBox").hidden = !won; $("mShops").hidden = !won;
   if (won) $("mCode").textContent = data.code;
   const left = state.participant.won ? 0 : state.remaining;
-  $("mText").textContent = won ? "Garde bien ce code : il te sera demandé en boutique pour récupérer ton lot."
+  $("mText").textContent = won ? "Joyeux Noël ! Garde bien ce code : il te sera demandé en boutique pour récupérer ton lot."
     : left > 0 ? `Il te reste ${left} essai${left > 1 ? "s" : ""}. La chance va tourner !`
     : "Tu as utilisé tous tes essais. Merci d'avoir joué !";
   $("mClose").textContent = won || left === 0 ? "Fermer" : "Rejouer";
@@ -748,26 +764,108 @@ async function loadShops() {
 }
 $("mShops").addEventListener("click", () => { closeModal(); $("shopsBox").scrollIntoView({ behavior: "smooth", block: "start" }); });
 
-/* ---------- Guirlande lumineuse + neige ---------- */
-(function decor() {
-  const bar = $("lights"), cols = ["#ff4d5e", "#ffd54a", "#3ddc84", "#42d5ff", "#ffffff"];
-  const n = Math.max(8, Math.floor(innerWidth / 40));
-  for (let i = 0; i < n; i++) {
-    const b = document.createElement("i"); b.style.color = cols[i % cols.length];
-    b.style.animationDelay = (i * 0.23 % 1.6) + "s"; bar.append(b);
+/* ---------- Couronne de Noël autour de la roue (dessin fixe) ---------- */
+function drawWreath() {
+  const cv = $("wreath"); if (!cv) return;
+  const g = cv.getContext("2d"), W = cv.width, c = W / 2, rr = 346, PI2 = Math.PI * 2;
+  let seed = 11;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  g.clearRect(0, 0, W, W);
+  g.beginPath(); g.arc(c, c, rr, 0, PI2); g.lineWidth = 44; g.strokeStyle = "#08301f"; g.stroke();
+
+  const greens = ["#0b5232", "#0f6b3f", "#138a52", "#1fa463"];
+  const leaf = (x, y, rot, len, wd, col) => { g.save(); g.translate(x, y); g.rotate(rot); g.beginPath(); g.ellipse(0, 0, len, wd, 0, 0, PI2); g.fillStyle = col; g.fill(); g.restore(); };
+  for (let pass = 0; pass < 2; pass++) {
+    const N = pass ? 130 : 160;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * PI2 + rnd() * 0.05, r = rr + (rnd() - 0.5) * (pass ? 22 : 30);
+      leaf(c + Math.cos(a) * r, c + Math.sin(a) * r, a + Math.PI / 2 + (rnd() - 0.5) * 1.1, 24 + rnd() * 12, 5.5 + rnd() * 3, greens[pass ? 1 + Math.floor(rnd() * 3) : Math.floor(rnd() * 2)]);
+    }
   }
+  // guirlande dorée (paillettes)
+  g.beginPath();
+  for (let t = 0; t <= 1.0001; t += 0.002) { const a = t * PI2, r = rr + Math.sin(t * PI2 * 16) * 13; const x = c + Math.cos(a) * r, y = c + Math.sin(a) * r; t === 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+  g.lineWidth = 3; g.strokeStyle = "rgba(255,213,74,.95)"; g.shadowColor = "#ffd54a"; g.shadowBlur = 8; g.stroke(); g.shadowBlur = 0;
+
+  const TOP = 1.5 * Math.PI, BOTTOM = 0.5 * Math.PI;
+  const far = (a, b) => { const d = Math.abs(((a - b + Math.PI * 3) % PI2) - Math.PI); return Math.PI - d > 0.38; };
+  // baies rouges
+  [0.5, 2.55, 3.7, 5.85].forEach(a => {
+    for (let k = 0; k < 3; k++) {
+      const aa = a + (k - 1) * 0.045, r = rr + (k === 1 ? -7 : 5), x = c + Math.cos(aa) * r, y = c + Math.sin(aa) * r;
+      g.beginPath(); g.arc(x, y, 8.5, 0, PI2); g.fillStyle = "#d4202f"; g.fill();
+      g.beginPath(); g.arc(x - 2.5, y - 2.5, 2.6, 0, PI2); g.fillStyle = "rgba(255,255,255,.75)"; g.fill();
+    }
+  });
+  // boules de Noël
+  const cols = [["#ff6b78", "#a8132a"], ["#ffe27a", "#c8921a"], ["#6fe0ff", "#0a78a8"]];
+  for (let k = 0; k < 8; k++) {
+    const a = k * (Math.PI / 4) + 0.2; if (!far(a, TOP) || !far(a, BOTTOM)) continue;
+    const col = cols[k % 3], x = c + Math.cos(a) * rr, y = c + Math.sin(a) * rr;
+    g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = "#ffd54a"; g.fillRect(13, -4, 8, 8);
+    const gr = g.createRadialGradient(-4, -5, 2, 0, 0, 17); gr.addColorStop(0, "#fff"); gr.addColorStop(0.25, col[0]); gr.addColorStop(1, col[1]);
+    g.beginPath(); g.arc(0, 0, 16, 0, PI2); g.fillStyle = gr; g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 8; g.fill(); g.shadowBlur = 0;
+    g.restore();
+  }
+  // neige poudreuse sur la couronne
+  for (let i = 0; i < 90; i++) { const a = rnd() * PI2, r = rr + (rnd() - 0.5) * 38; g.beginPath(); g.arc(c + Math.cos(a) * r, c + Math.sin(a) * r, 1.3 + rnd() * 2.2, 0, PI2); g.fillStyle = "rgba(255,255,255,.85)"; g.fill(); }
+  // nœud rouge en bas
+  g.save(); g.translate(c, c + rr - 6);
+  g.fillStyle = "#b3162a"; g.beginPath(); g.moveTo(-4, 4); g.lineTo(-24, 28); g.lineTo(-12, 26); g.lineTo(-8, 34); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(4, 4); g.lineTo(24, 28); g.lineTo(12, 26); g.lineTo(8, 34); g.closePath(); g.fill();
+  [[-1, -0.38], [1, 0.38]].forEach(([s, rot]) => {
+    g.save(); g.translate(s * 26, -4); g.rotate(rot); g.beginPath(); g.ellipse(0, 0, 27, 15, 0, 0, PI2);
+    g.fillStyle = "#d4202f"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#8f0d22"; g.stroke();
+    g.beginPath(); g.ellipse(0, -3, 15, 5, 0, 0, PI2); g.fillStyle = "rgba(255,150,160,.55)"; g.fill(); g.restore();
+  });
+  g.beginPath(); g.arc(0, 0, 11, 0, PI2); g.fillStyle = "#c01428"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#8f0d22"; g.stroke();
+  g.restore();
+}
+
+/* ---------- Guirlande lumineuse suspendue + neige ---------- */
+function buildGarland() {
+  const bar = $("lights"); if (!bar) return;
+  const W = Math.max(320, bar.clientWidth || innerWidth), n = Math.max(4, Math.round(W / 96)), s = W / n;
+  const cols = ["#ff4d5e", "#ffd54a", "#3ddc84", "#42d5ff", "#ffffff"];
+  let d = "", bulbs = "", k = 0;
+  for (let i = 0; i < n; i++) {
+    const x0 = i * s, x1 = x0 + s, xc = x0 + s / 2, y0 = 3, yc = 30;
+    d += `M${x0},${y0} Q${xc},${yc} ${x1},${y0} `;
+    [0.17, 0.5, 0.83].forEach(t => {
+      const u = 1 - t, x = u * u * x0 + 2 * u * t * xc + t * t * x1, y = u * u * y0 + 2 * u * t * yc + t * t * y0;
+      const col = cols[k % cols.length];
+      bulbs += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect x="-2.5" y="-1" width="5" height="6" rx="1.5" fill="#0d3a28"/><ellipse class="b" cx="0" cy="11" rx="5.5" ry="8" fill="${col}" style="color:${col};animation-delay:${((k * 0.37) % 1.8).toFixed(2)}s"/></g>`;
+      k++;
+    });
+  }
+  bar.innerHTML = `<svg width="${W}" height="44" viewBox="0 0 ${W} 44" aria-hidden="true"><path d="${d}" fill="none" stroke="#0d3a28" stroke-width="2.5"/>${bulbs}</svg>`;
+}
+buildGarland();
+let garlandTimer = null;
+addEventListener("resize", () => { clearTimeout(garlandTimer); garlandTimer = setTimeout(buildGarland, 200); });
+
+(function snow() {
   const cv = $("snow");
   if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const g = cv.getContext("2d"); let w = 0, h = 0; const flakes = [];
-  const mk = init => ({ x: Math.random() * w, y: init ? Math.random() * h : -8, r: 1 + Math.random() * 2.4, v: 0.35 + Math.random() * 0.9, d: Math.random() * 6.28 });
-  const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; const n2 = Math.min(60, Math.round(w / 18)); while (flakes.length < n2) flakes.push(mk(true)); flakes.length = n2; };
+  const mk = init => ({ x: Math.random() * w, y: init ? Math.random() * h : -12, r: 1 + Math.random() * 2.2, v: 0.35 + Math.random() * 0.9, d: Math.random() * 6.28, star: Math.random() < 0.3, rot: Math.random() * 6.28 });
+  const size = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; const n = Math.min(60, Math.round(w / 18)); while (flakes.length < n) flakes.push(mk(true)); flakes.length = n; };
   size(); addEventListener("resize", size);
+  g.lineCap = "round";
   (function tick() {
-    g.clearRect(0, 0, w, h); g.fillStyle = "rgba(255,255,255,.55)";
+    g.clearRect(0, 0, w, h);
     for (const f of flakes) {
-      f.y += f.v; f.d += 0.015; f.x += Math.sin(f.d) * 0.5;
-      if (f.y > h + 8) Object.assign(f, mk(false));
-      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill();
+      f.y += f.v; f.d += 0.015; f.x += Math.sin(f.d) * 0.5; f.rot += 0.01;
+      if (f.y > h + 12) Object.assign(f, mk(false));
+      if (f.star) {            // vrai flocon à 6 branches
+        const L = f.r * 3.4;
+        g.save(); g.translate(f.x, f.y); g.rotate(f.rot); g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 1.2; g.beginPath();
+        for (let a = 0; a < 3; a++) { g.moveTo(0, -L); g.lineTo(0, L); g.rotate(Math.PI / 3); }
+        g.stroke(); g.restore();
+      } else {
+        g.fillStyle = "rgba(255,255,255,.6)"; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill();
+      }
     }
     requestAnimationFrame(tick);
   })();
@@ -786,6 +884,7 @@ async function loadConfig() {
 loadConfig();
 paintSound();
 drawWheel();
+drawWreath();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawWheel);
 refresh().catch(() => showFormError("Impossible de charger le jeu. Vérifie ta connexion et recharge la page."));
 </script>
